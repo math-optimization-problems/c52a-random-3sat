@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Constant52a.c52a_card_clause3",
+    "Constant52a.c52a_unsat_whp",
+    "Constant52a.c52a_upper_bound",
+    "Constant52a.c52a_lt_dkmp2009"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

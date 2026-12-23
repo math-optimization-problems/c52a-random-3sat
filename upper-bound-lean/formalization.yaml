@@ -1,0 +1,199 @@
+version: "v0.4"
+
+project:
+  name: "Random 3-SAT Satisfiability Threshold Upper Bound C_52a <= 4267/1000"
+  description: >-
+    Lean 4.36.0 formalization of the random 3-SAT satisfiability threshold
+    upper bound C52aUpperThreshold <= 4267/1000 < 449/100 for
+    teorth/optimizationproblems constant 52a in the proper-clause i.i.d.
+    with-replacement model (8 * choose(n, 3) clauses). Combines proper-to-ordered
+    clause transfer, finite-sum McDiarmid concentration, finite-slot 1-RSB
+    energetic interpolation, a zero-rounding truncated moment bound (M = 180,
+    y = 24), and a kernel-checked 10-point rational distribution certificate at
+    alpha_cert = 426698/100000 using 224-bit and 56-bit natural-number
+    fixed-point arithmetic.
+  authors:
+    - "G. Du"
+  responsible_maintainers:
+    - "G. Du"
+  license: "MIT"
+
+classification:
+  arxiv:
+    - "math.PR"
+    - "cs.CC"
+    - "math.CO"
+  msc2020:
+    - "60C05"
+    - "68Q87"
+    - "05D40"
+    - "82B44"
+
+sources:
+  - title: "Optimization problems, constant 52a: The satisfiability threshold for random 3-SAT"
+    authors:
+      - "Damek Davis"
+      - "Paata Ivanisvili"
+      - "Terence Tao"
+    type: "web discussion"
+    id: "https://teorth.github.io/optimizationproblems/constants/52a.html"
+    relationship: "background"
+    note: >-
+      Problem catalog defining constant 52a in the proper 3-clause model and
+      recording the prior unstarred upper bound 4.490 ([DKMP2009]) together
+      with starred upper bounds 4.268* ([Vor2026]), 4.2667842940288* ([AV2026]),
+      and 4.26678429402444381061325* ([AV2026b]).
+  - title: "Sharp thresholds of graph properties, and the k-SAT problem"
+    authors:
+      - "Ehud Friedgut"
+    id: "doi:10.1090/s0894-0347-99-00305-7"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      Published in J. Amer. Math. Soc. 12 (1999), 1017-1054 (with an appendix
+      by J. Bourgain); establishes existence of a sharp threshold sequence
+      for random 3-SAT.
+  - title: "Replica bounds for optimization problems and diluted spin systems"
+    authors:
+      - "Silvio Franz"
+      - "Michele Leone"
+    type: "paper"
+    id: "doi:10.1023/a:1022885828956"
+    relationship: "adapts"
+    note: >-
+      Published in J. Stat. Phys. 111 (2003), 535-564; introduces the 1-RSB
+      replica interpolation inequality adapted here via finite-slot Option
+      coupling and finite-order logarithm Taylor remainders.
+  - title: "Bounds for diluted mean-fields spin glass models"
+    authors:
+      - "Dmitry Panchenko"
+      - "Michel Talagrand"
+    type: "paper"
+    id: "doi:10.1007/s00440-004-0342-2"
+    relationship: "adapts"
+    note: >-
+      Published in Probab. Theory Related Fields 130 (2004), 319-336; develops
+      the Poisson-cavity energetic interpolation framework adapted here in
+      finite-slot form.
+  - title: "On the satisfiability threshold of formulas with three literals per clause"
+    authors:
+      - "Josep Díaz"
+      - "Lefteris Kirousis"
+      - "Dieter Mitsche"
+      - "Xavier Pérez-Giménez"
+    type: "paper"
+    id: "doi:10.1016/j.tcs.2009.02.020"
+    relationship: "background"
+    note: >-
+      Published in Theoretical Computer Science 410 (2009), 2920-2934; prior
+      unstarred catalog upper bound 4.490, strictly improved here to
+      4267/1000 = 4.267 (improvement of 0.223).
+  - title: "An upper bound of 4.268 for the random 3-SAT satisfiability threshold"
+    authors:
+      - "Fedor Vorobyev"
+    type: "paper"
+    id: "https://arxiv.org/abs/2610.10599"
+    relationship: "background"
+    note: >-
+      Unrefereed manuscript listed as starred 4.268* in the catalog, strictly
+      improved here to 4267/1000 = 4.267.
+  - title: "The random k-SAT threshold is at most the survey propagation prediction"
+    authors:
+      - "Dimitris Achlioptas"
+      - "Fedor Vorobyev"
+    type: "paper"
+    id: "https://arxiv.org/abs/2611.40512"
+    relationship: "background"
+    note: >-
+      Unrefereed manuscript listed as starred 4.2667842940288* in the catalog
+      (sharper than the 4.267 bound proved here).
+  - title: "The Random k-SAT threshold"
+    authors:
+      - "Dimitris Achlioptas"
+      - "Fedor Vorobyev"
+    type: "paper"
+    id: "https://arxiv.org/abs/2612.21251v2"
+    relationship: "background"
+    note: >-
+      Unrefereed manuscript listed as starred 4.26678429402444381061325* in
+      the catalog (sharper than the 4.267 bound proved here).
+
+related_formalizations:
+  - id: "https://github.com/yamelton/sat-upper-4268"
+    relationship: "independent"
+    note: >-
+      Lean 4 formalization accompanying [Vor2026]
+      (doi:10.5281/zenodo.23120101) proving the upper bound 4.268. The present
+      package uses a finite-slot 1-RSB interpolation proof and 10-point
+      rational certificate establishing 4267/1000 = 4.267.
+  - id: "doi:10.5281/zenodo.25277249"
+    relationship: "independent"
+    note: >-
+      Independent Lean 4 formalization archive accompanying [AV2026b]
+      (arXiv:2612.21251v2) for the sharper starred threshold enclosure near
+      4.26678429402444381061325*.
+
+status:
+  scope: >-
+    Four theorems in namespace Constant52a are matched between Challenge.lean
+    and Solution.lean: Constant52a.c52a_card_clause3,
+    Constant52a.c52a_unsat_whp, Constant52a.c52a_upper_bound
+    (C52aUpperThreshold <= 4267/1000), and Constant52a.c52a_lt_dkmp2009
+    (C52aUpperThreshold < 449/100). Solution.lean and all imported Random3SAT
+    modules contain zero sorry placeholders; the four intentional sorry
+    placeholders in Challenge.lean are excluded from sorry_count.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+
+automation:
+  methods:
+    - method: "agent"
+      prompting_notes: >-
+        AI assisted with the discrete 1-RSB distribution search, finite-slot
+        interpolation bounds, fixed-point enclosure design, and Lean 4
+        implementation across the Random3SAT modules.
+
+review:
+  status: "unreviewed"
+
+fidelity:
+  divergences: >-
+    Challenge.lean and Random3SAT/Statement.lean define Clause3 n as proper
+    3-clauses on three strictly increasing variable indices from Fin n with
+    three literal polarities (cardinality 8 * Nat.choose n 3), sampled i.i.d.
+    with replacement, and define C52aUpperThreshold as the infimum of densities
+    r >= 0 for which satProb n (floor(r * n)) tends to 0 as n -> infinity.
+    This directly bounds the upper threshold sInf {r >= 0 : satProb -> 0} of
+    teorth/optimizationproblems constant 52a without asserting existence of an
+    n-independent sharp threshold constant or establishing lower bounds. The
+    certified bound 4267/1000 = 4.267 improves the prior unstarred bound 4.490
+    ([DKMP2009]) and starred bound 4.268* ([Vor2026]), while remaining above
+    the starred entries 4.2667842940288* ([AV2026]) and
+    4.26678429402444381061325* ([AV2026b]).
+
+alignment:
+  namespace: "Constant52a"
+  statements:
+    - source: "Exact cardinality 8 * choose(n, 3) of the proper 3-clause space Clause3 n"
+      lean: "Constant52a.c52a_card_clause3"
+      module: "Solution"
+      status: "proved"
+    - source: "Asymptotic unsatisfiability satProb n floor(r * n) -> 0 for every r >= 4267/1000"
+      lean: "Constant52a.c52a_unsat_whp"
+      module: "Solution"
+      status: "proved"
+    - source: "Upper satisfiability threshold bound C52aUpperThreshold <= 4267/1000"
+      lean: "Constant52a.c52a_upper_bound"
+      module: "Solution"
+      status: "proved"
+    - source: "Strict improvement C52aUpperThreshold < 449/100 over [DKMP2009] (4.490)"
+      lean: "Constant52a.c52a_lt_dkmp2009"
+      module: "Solution"
+      status: "proved"
+
+acknowledgements: >-
+  Built on Lean 4.36.0 and Mathlib4.

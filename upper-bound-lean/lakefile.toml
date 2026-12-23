@@ -1,0 +1,29 @@
+name = "random_3sat_c52a"
+version = "0.1.0"
+description = "Lean 4 proof of C_52a <= 4267/1000 for the random 3-SAT satisfiability threshold"
+license = "MIT"
+keywords = ["math", "combinatorics", "random-3-sat", "statistical-physics"]
+defaultTargets = ["Random3SAT", "Solution"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+maxSynthPendingDepth = 3
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+
+[[lean_lib]]
+name = "Random3SAT"
+globs = ["Random3SAT.+"]
+
+[[lean_lib]]
+name = "Challenge"
+roots = ["Challenge"]
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]
